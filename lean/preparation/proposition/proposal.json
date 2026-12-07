@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer i, the least positive return time P(k) of the two-layer configuration with parameter k satisfies P(2i+1) = 4^(2i+3) − 1.",
+      "id": "period-formula",
+      "lean_fragment": "Function.minimalPeriod step (seed (2 * i + 1)) = 4 ^ (2 * i + 3) - 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f12bdda60c8b6d13fca93c58d91c027429c4c6ab",
+  "reading": {
+    "en": {
+      "contribution": "For every nonnegative integer i, the least positive return time P(k) of the two-layer configuration with parameter k satisfies P(2i+1) = 4^(2i+3) − 1.",
+      "credit": "Enrico Formenti and Supreeti Kamilya, The Curious Case of Reversible Elementary Second Order Cellular Automaton 115, arXiv:2606.13159v1, §6 introduction, p. 101, and §6.3, Conjecture 2, p. 102.",
+      "motivation": "The proposed formula would give the exact least period for every odd word parameter, extending the experimental observations to an infinite family.",
+      "statement": "For every nonnegative integer i, the least positive return time P(k) of the two-layer configuration with parameter k satisfies P(2i+1) = 4^(2i+3) − 1.",
+      "title": "Formenti–Kamilya Conjecture 2 on the odd-index periods of the 1(01)^k family for RESOCA 115"
+    },
+    "zh": {
+      "contribution": "对每个非负整数 i，参数为 k 的双层构型的最小正返回时间 P(k) 满足 P(2i+1) = 4^(2i+3) − 1。",
+      "credit": "Enrico Formenti 与 Supreeti Kamilya，《The Curious Case of Reversible Elementary Second Order Cellular Automaton 115》，arXiv:2606.13159v1，第 101 页给出初态约定，第 102 页 §6.3 提出猜想 2。",
+      "motivation": "该公式若成立，便可对每个奇数指标直接计算最小周期，把论文的实验观察推广到整个无穷子族。",
+      "statement": "对每个非负整数 i，参数为 k 的双层构型的最小正返回时间 P(k) 满足 P(2i+1) = 4^(2i+3) − 1。",
+      "title": "Formenti–Kamilya 关于可逆二阶元胞自动机 115 的 1(01)^k 构型族奇数指标最小周期猜想（猜想 2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-135159-8176-RESOCA115OddAlternatingWordPeriods",
+  "review_scope": {
+    "boundary_cases": "At i=0 the parameter is one, the current word is 101, and the formula predicts 63.",
+    "correspondence": {
+      "conclusion": "For every nonnegative integer i, the least positive return time P(k) of the two-layer configuration with parameter k satisfies P(2i+1) = 4^(2i+3) − 1.",
+      "correspondence": "The integer from the proposed expression is compared with the least period of both layers, at family parameter 2i+1.",
+      "definitions": "The memory bit is the delta at zero. The current bits equal one at -k,-k+2,...,k, exactly the centered word 1(01)^k. The two-layer local update is equation (1) with the truth table in Table 1.",
+      "hypotheses": "Every index i is nonnegative and the spatial coordinate is any integer. The specified initial pair has finite support. Theorem 1 ensures it has a least positive return time.",
+      "reviewer": "site-review-dpQNBIy9ZUI8Tpu1CBOfnpjg6tihgXdUJ_9jbU11N0Q",
+      "scope": "All indices in the printed conjecture are included. Formenti and Kamilya give a conjectural formula, supported in the article by experiments.",
+      "source_statement": "Enrico Formenti and Supreeti Kamilya state Conjecture 2 on printed page 102 after observations on the centered alternating binary words."
+    },
+    "dependencies": "The target uses Mathlib function iteration via Function.minimalPeriod, integer coordinates, decidable Boolean tests and elementary arithmetic. It has no conjectural dependencies.",
+    "domains": "i ranges over all naturals including zero; the orbit is on the full integer lattice, with no finite ring assumption.",
+    "nonvacuity": "The index zero is admissible and gives an explicit finite configuration with the memory bit at the origin.",
+    "preparer": "site-publication-f12bdda60c8b6d13fca93c58d91c027429c4c6ab",
+    "reviewer": "site-review-dpQNBIy9ZUI8Tpu1CBOfnpjg6tihgXdUJ_9jbU11N0Q",
+    "source_sha256": "733883932c8227b10459c61addae0fb0ae6a8df31e60badd055264b8522463b8",
+    "target_digest": "4747013d699591827ad5f497b9b50b62eaea0af39f2a26e413faed77e4168cef"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Enrico Formenti",
+      "Supreeti Kamilya"
+    ],
+    "locator": "§6 introduction, p. 101, and §6.3, Conjecture 2, p. 102.",
+    "path": "README.md",
+    "prior_credit": "Formenti and Kamilya state this formula as Conjecture 2 after computational observations. Theorem 1 in the paper gives periodicity for every finite configuration.",
+    "revision": "f12bdda60c8b6d13fca93c58d91c027429c4c6ab",
+    "sha256": "733883932c8227b10459c61addae0fb0ae6a8df31e60badd055264b8522463b8"
+  },
+  "source_digest": "733883932c8227b10459c61addae0fb0ae6a8df31e60badd055264b8522463b8",
+  "sources": {
+    "README.md": {
+      "sha256": "733883932c8227b10459c61addae0fb0ae6a8df31e60badd055264b8522463b8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet step : ((ℤ → Bool) × (ℤ → Bool)) → ((ℤ → Bool) × (ℤ → Bool)) :=\n  fun s => (s.2, fun x => Bool.xor (s.1 x)\n    (!(s.2 x) || (s.2 (x - 1) && !(s.2 (x + 1)))))\nlet seed : ℕ → ((ℤ → Bool) × (ℤ → Bool)) := fun k =>\n  (fun x => decide (x = 0), fun x => decide\n    (-(k : ℤ) ≤ x ∧ x ≤ (k : ℤ) ∧ (x + (k : ℤ)) % 2 = 0))\n∀ i : ℕ, Function.minimalPeriod step (seed (2 * i + 1)) = 4 ^ (2 * i + 3) - 1\n)\n",
+    "state": "preparing",
+    "target_digest": "4747013d699591827ad5f497b9b50b62eaea0af39f2a26e413faed77e4168cef"
+  },
+  "target_id": "proposition"
+}
