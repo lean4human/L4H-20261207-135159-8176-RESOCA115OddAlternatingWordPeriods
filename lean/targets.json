@@ -24,6 +24,30 @@
           "value": "该公式若成立，便可对每个奇数指标直接计算最小周期，把论文的实验观察推广到整个无穷子族。"
         }
       },
+      "review": {
+        "boundary_cases": "At i=0 the parameter is one, the current word is 101, and the formula predicts 63.",
+        "correspondence": {
+          "conclusion": "For every nonnegative integer i, the least positive return time P(k) of the two-layer configuration with parameter k satisfies P(2i+1) = 4^(2i+3) − 1.",
+          "correspondence": "The integer from the proposed expression is compared with the least period of both layers, at family parameter 2i+1.",
+          "definitions": "The memory bit is the delta at zero. The current bits equal one at -k,-k+2,...,k, exactly the centered word 1(01)^k. The two-layer local update is equation (1) with the truth table in Table 1.",
+          "hypotheses": "Every index i is nonnegative and the spatial coordinate is any integer. The specified initial pair has finite support. Theorem 1 ensures it has a least positive return time.",
+          "reviewer": "site-review-dpQNBIy9ZUI8Tpu1CBOfnpjg6tihgXdUJ_9jbU11N0Q",
+          "scope": "All indices in the printed conjecture are included. Formenti and Kamilya give a conjectural formula, supported in the article by experiments.",
+          "source_statement": "Enrico Formenti and Supreeti Kamilya state Conjecture 2 on printed page 102 after observations on the centered alternating binary words."
+        },
+        "dependencies": "The target uses Mathlib function iteration via Function.minimalPeriod, integer coordinates, decidable Boolean tests and elementary arithmetic. It has no conjectural dependencies.",
+        "domains": "i ranges over all naturals including zero; the orbit is on the full integer lattice, with no finite ring assumption.",
+        "evidence": {
+          "audit_sha256": "c4d003cb134f1fe323fcb8e97b66109ea086087c3a072a0998cfeacc63736cca",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5511ca229ff5c8de161098ce61fcb1d13908285bf16b5a244b51a3c8e26602d"
+        },
+        "nonvacuity": "The index zero is admissible and gives an explicit finite configuration with the memory bit at the origin.",
+        "preparer": "site-publication-f12bdda60c8b6d13fca93c58d91c027429c4c6ab",
+        "reviewer": "site-review-dpQNBIy9ZUI8Tpu1CBOfnpjg6tihgXdUJ_9jbU11N0Q",
+        "source_sha256": "733883932c8227b10459c61addae0fb0ae6a8df31e60badd055264b8522463b8",
+        "target_digest": "4747013d699591827ad5f497b9b50b62eaea0af39f2a26e413faed77e4168cef"
+      },
       "source": {
         "authors": [
           "Enrico Formenti",
@@ -35,7 +59,7 @@
         "revision": "f12bdda60c8b6d13fca93c58d91c027429c4c6ab",
         "sha256": "733883932c8227b10459c61addae0fb0ae6a8df31e60badd055264b8522463b8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4747013d699591827ad5f497b9b50b62eaea0af39f2a26e413faed77e4168cef"
     }
   }
